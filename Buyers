@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>KW Explore – Learn More Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --red: #e31837; /* KW red */
+      --dark: #111;
+      --light: #f7f7f8;
+      --border: #ddd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      margin: 0; background: var(--light); color: var(--dark);
+      line-height: 1.4;
+    }
+    .wrap {
+      max-width: 720px; margin: 24px auto; padding: 20px;
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+    }
+    h1 {
+      margin: 0 0 6px; font-size: 1.4rem; font-weight: 800;
+      letter-spacing: .2px;
+    }
+    .sub { color:#666; margin: 0 0 18px; }
+    fieldset { border: none; margin: 0 0 16px; padding: 0; }
+    .grid {
+      display: grid; gap: 12px;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+    label { font-weight: 600; display: block; margin-bottom: 6px; }
+    input[type="text"], input[type="email"], input[type="tel"], select, textarea {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: #fff; font-size: 15px;
+      transition: border-color .2s ease;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--red); }
+    .radio-row { display: flex; gap: 14px; flex-wrap: wrap; }
+    .radio-row label { font-weight: 500; }
+    .muted { color:#666; font-size: 0.9rem; }
+    .hidden { display: none !important; }
+    .actions {
+      display:flex; gap:12px; align-items:center; margin-top: 6px;
+    }
+    button {
+      appearance: none; border: none; border-radius: 12px; padding: 12px 18px;
+      background: var(--red); color: #fff; font-weight: 700; cursor: pointer;
+      transition: transform .02s ease, opacity .2s ease;
+    }
+    button:active { transform: translateY(1px); }
+    button[disabled] { opacity: .6; cursor: not-allowed; }
+    .tag {
+      display:inline-block; background: #fff1f2; color: #9f1239; border: 1px solid #fecdd3;
+      font-size: 12px; padding: 4px 8px; border-radius: 999px; margin-left: 6px;
+    }
+    .success, .error {
+      margin-top: 10px; padding: 12px 14px; border-radius: 10px; font-weight: 600;
+    }
+    .success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .brand {
+      display:flex; align-items:center; gap:10px; margin-bottom: 14px;
+    }
+    .logo {
+      width: 36px; height: 36px; border-radius: 8px; background: var(--red);
+      display:inline-flex; align-items:center; justify-content:center; color:#fff; font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">KW</div>
+      <div>
+        <h1>Learn More About Keller Williams Explore Fourways</h1>
+        <p class="sub">Share your details below and we’ll reach out.</p>
+      </div>
+    </div>
+
+    <!-- Invisible iframe fallback so form can submit without CORS issues -->
+    <iframe title="hidden submit frame" name="hidden_iframe" id="hidden_iframe" class="hidden"></iframe>
+
+    <form id="leadForm"
+      method="POST"
+      action="https://script.google.com/macros/s/AKfycbx8RbMJ7T71F1PMS4tEYPHu8GAq3GEYpKQ3gtGYuHKCMSkKybazET6dz_hxt7BDpUNT/exec"
+      target="hidden_iframe"
+      novalidate
+    >
+      <!-- Basic Info -->
+      <fieldset class="grid grid-2">
+        <div>
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="First name" required />
+        </div>
+        <div>
+          <label for="surname">Surname</label>
+          <input id="surname" name="surname" type="text" placeholder="Last name" required />
+        </div>
+      </fieldset>
+
+      <!-- Currently in Real Estate -->
+      <fieldset>
+        <label>Currently in Real Estate? <span class="tag">Required</span></label>
+        <div class="radio-row" role="radiogroup" aria-label="Currently in Real Estate">
+          <label><input type="radio" name="in_real_estate" value="Yes" required /> Yes</label>
+          <label><input type="radio" name="in_real_estate" value="No" required /> No</label>
+        </div>
+      </fieldset>
+
+      <!-- IF YES -->
+      <fieldset id="yesBlock" class="hidden">
+        <div class="grid grid-2">
+          <div>
+            <label for="agency">Which Agency</label>
+            <input id="agency" name="agency" type="text" placeholder="e.g., eXp, RE/MAX, Seeff" />
+          </div>
+          <div>
+            <label for="years_experience">Years of Experience</label>
+            <input id="years_experience" name="years_experience" type="text" placeholder="e.g., 3" />
+          </div>
+        </div>
+        <div>
+          <label for="practitioner_level">Level</label>
+          <select id="practitioner_level" name="practitioner_level">
+            <option value="" selected disabled>Choose one...</option>
+            <option>Candidate Property Practitioner</option>
+            <option>Professional Property Practitioner</option>
+            <option>Master Property Practitioner</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <!-- IF NO -->
+      <fieldset id="noBlock" class="hidden">
+        <div class="grid grid-2">
+          <div>
+            <label for="current_employment">Current Employment</label>
+            <input id="current_employment" name="current_employment" type="text" placeholder="Your current role" />
+          </div>
+          <div>
+            <label for="why_real_estate">Why Real Estate?</label>
+            <input id="why_real_estate" name="why_real_estate" type="text" placeholder="Your motivation" />
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Contact -->
+      <fieldset class="grid grid-2">
+        <div>
+          <label for="phone">Cell Phone Number</label>
+          <input id="phone" name="phone" type="tel" placeholder="+27 84 062 4865" required />
+        </div>
+        <div>
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" placeholder="name@example.com" required />
+        </div>
+      </fieldset>
+
+      <!-- Extras -->
+      <fieldset class="grid grid-2">
+        <div>
+          <label for="referral">Who referred you to KW?</label>
+          <input id="referral" name="referral" type="text" placeholder="Name (if any)" />
+        </div>
+        <div>
+          <label for="social_media">Social Media</label>
+          <input id="social_media" name="social_media" type="text" placeholder="@handle or link" />
+        </div>
+      </fieldset>
+
+      <!-- Notes -->
+      <fieldset>
+        <label for="notes">Anything else we should know? <span class="muted">(Optional)</span></label>
+        <textarea id="notes" name="notes" placeholder="Share any additional context here..."></textarea>
+      </fieldset>
+
+      <!-- Anti-spam honeypot -->
+      <div class="hidden">
+        <label for="website">Leave this field empty</label>
+        <input id="website" name="website" type="text" value="" autocomplete="off" />
+      </div>
+
+      <!-- Meta -->
+      <input type="hidden" name="form_source" value="KW Explore – Public HTML">
+      <input type="hidden" name="timestamp" id="timestamp" value="">
+
+      <div class="actions">
+        <button id="submitBtn" type="submit">Submit</button>
+        <span id="status" class="muted" aria-live="polite"></span>
+      </div>
+      <div id="alert" class="hidden"></div>
+    </form>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('leadForm');
+      const yesBlock = document.getElementById('yesBlock');
+      const noBlock  = document.getElementById('noBlock');
+      const statusEl = document.getElementById('status');
+      const alertEl  = document.getElementById('alert');
+      const submitBtn= document.getElementById('submitBtn');
+      const hiddenFrame = document.getElementById('hidden_iframe');
+      const ts = document.getElementById('timestamp');
+
+      // set timestamp
+      ts.value = new Date().toISOString();
+
+      // Toggle sections based on in_real_estate selection + manage required fields
+      function updateBlocks(value) {
+        if (value === 'Yes') {
+          yesBlock.classList.remove('hidden');
+          noBlock.classList.add('hidden');
+          // set required for YES fields, unset for NO fields
+          document.getElementById('agency').required = false; // optional by design
+          document.getElementById('years_experience').required = false; // optional
+          document.getElementById('practitioner_level').required = false; // optional
+          document.getElementById('current_employment').required = false;
+          document.getElementById('why_real_estate').required = false;
+        } else if (value === 'No') {
+          noBlock.classList.remove('hidden');
+          yesBlock.classList.add('hidden');
+          // optional here too
+          document.getElementById('current_employment').required = false;
+          document.getElementById('why_real_estate').required = false;
+          document.getElementById('agency').required = false;
+          document.getElementById('years_experience').required = false;
+          document.getElementById('practitioner_level').required = false;
+        }
+      }
+
+      Array.from(document.querySelectorAll('input[name="in_real_estate"]')).forEach(r => {
+        r.addEventListener('change', (e) => updateBlocks(e.target.value));
+      });
+
+      // UX helpers
+      function setStatus(msg) { statusEl.textContent = msg || ''; }
+      function showAlert(msg, type='success') {
+        alertEl.textContent = msg;
+        alertEl.className = type === 'success' ? 'success' : 'error';
+      }
+      function clearAlert() {
+        alertEl.textContent = '';
+        alertEl.className = 'hidden';
+      }
+
+      // Fallback success detection: when the hidden iframe loads after submission
+      hiddenFrame.addEventListener('load', () => {
+        // If we just submitted, consider it success.
+        if (submitBtn.disabled) {
+          showAlert('Thanks! Your details were received. We’ll be in touch shortly.', 'success');
+          setStatus('');
+          submitBtn.disabled = false;
+          form.reset();
+          yesBlock.classList.add('hidden');
+          noBlock.classList.add('hidden');
+          ts.value = new Date().toISOString();
+        }
+      });
+
+      // Try AJAX submit first; if blocked by CORS, the normal form submit to iframe still works.
+      form.addEventListener('submit', async (e) => {
+        clearAlert();
+        setStatus('Submitting…');
+        submitBtn.disabled = true;
+
+        // If honeypot filled, abort
+        if (document.getElementById('website').value.trim() !== '') {
+          e.preventDefault();
+          showAlert('Submission blocked.', 'error');
+          setStatus('');
+          submitBtn.disabled = false;
+          return;
+        }
+
+        // Build data (URL-encoded to mimic native form POST)
+        const data = new URLSearchParams(new FormData(form));
+
+        try {
+          e.preventDefault(); // try AJAX first
+          const resp = await fetch(form.action, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+            body: data.toString(),
+            // Do not use no-cors; we want a proper 200 if permitted. If it fails,
+            // we’ll fall back to the iframe approach by letting the form submit natively.
+          });
+
+          if (resp.ok) {
+            showAlert('Thanks! Your details were received. We’ll be in touch shortly.', 'success');
+            setStatus('');
+            submitBtn.disabled = false;
+            form.reset();
+            yesBlock.classList.add('hidden');
+            noBlock.classList.add('hidden');
+            ts.value = new Date().toISOString();
+          } else {
+            // If server doesn’t allow CORS, fall back to iframe post:
+            form.removeEventListener('submit', arguments.callee);
+            form.submit(); // will trigger iframe load listener
+          }
+        } catch (err) {
+          // Network/CORS issue – fallback to iframe submission
+          form.removeEventListener('submit', arguments.callee);
+          form.submit();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
